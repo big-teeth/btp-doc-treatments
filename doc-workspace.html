@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Teeth — Documentary Development Workspace</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #F5F3EF;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+    color: #333333;
+    min-height: 100vh;
+  }
+
+  .header {
+    background: #333333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    gap: 24px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .logo {
+    height: 56px;
+    width: auto;
+    display: block;
+  }
+
+  .header-titles {
+    border-left: 1px solid #555;
+    padding-left: 20px;
+  }
+
+  .header-byline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    color: #999999;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .header-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 26px;
+    color: #ffffff;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .header-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #B20022;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .status-pill {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid #555;
+    color: #999;
+  }
+
+  .status-pill.saved { border-color: #4a7c4e; color: #7bc47f; }
+  .status-pill.unsaved { border-color: #B20022; color: #e06070; }
+
+  .btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .btn:hover { background: #ffffff; color: #333333; }
+  .btn.red { border-color: #B20022; color: #B20022; }
+  .btn.red:hover { background: #B20022; color: #ffffff; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn:disabled:hover { background: transparent; color: inherit; }
+
+  .red-bar { height: 6px; background: #B20022; }
+
+  .project-bar {
+    background: #ffffff;
+    border-bottom: 1px solid #E8E5E0;
+    padding: 20px 40px;
+    display: flex;
+    align-items: flex-end;
+    gap: 32px;
+  }
+
+  .project-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .project-field label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    color: #B20022;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .project-field input {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: #333333;
+    border: none;
+    border-bottom: 2px solid #E8E5E0;
+    background: transparent;
+    outline: none;
+    padding: 2px 0;
+    text-transform: uppercase;
+    min-width: 260px;
+    transition: border-color 0.15s;
+  }
+
+  .project-field input:focus { border-bottom-color: #B20022; }
+  .project-field input::placeholder { color: #CCCCCC; font-weight: 700; }
+
+  .project-field input.small {
+    font-size: 15px;
+    font-weight: 700;
+    min-width: 140px;
+    text-transform: none;
+  }
+
+  .intro {
+    max-width: 860px;
+    margin: 32px auto 0;
+    padding: 0 40px 0 40px;
+    font-size: 14px;
+    color: #666666;
+    font-style: italic;
+    line-height: 1.7;
+    border-left: 3px solid #E8E5E0;
+    padding-left: 20px;
+    margin-left: 40px;
+  }
+
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  .section { margin-top: 48px; }
+
+  .section-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    color: #B20022;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 36px;
+    color: #333333;
+    text-transform: uppercase;
+    line-height: 0.93;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #333333;
+  }
+
+  .field { margin-bottom: 28px; }
+
+  .field-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #333333;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .field-prompt {
+    font-size: 13px;
+    color: #999999;
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  textarea {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #E8E5E0;
+    border-left: 3px solid #B20022;
+    padding: 12px 14px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    color: #333333;
+    line-height: 1.75;
+    resize: none;
+    min-height: 100px;
+    outline: none;
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+
+  textarea:focus { border-color: #B20022; background: #FDFCFB; }
+  textarea::placeholder { color: #CCCCCC; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid #E8E5E0;
+    margin: 48px 0 0;
+  }
+
+  .footer {
+    background: #333333;
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 60px;
+  }
+
+  .footer-left {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: #B20022;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .footer-right {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    color: #666666;
+    font-style: italic;
+  }
+
+  .signin-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(51,51,51,0.96);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+
+  .signin-box {
+    background: #F5F3EF;
+    padding: 48px;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+  }
+
+  .signin-logo { height: 64px; margin-bottom: 24px; }
+
+  .signin-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    color: #333333;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .signin-sub {
+    font-size: 14px;
+    color: #666666;
+    font-style: italic;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  #g_id_signin { display: flex; justify-content: center; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #333333;
+    color: #ffffff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 12px 20px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .toast.show { opacity: 1; }
+  .toast.error { background: #B20022; }
+
+  @media (max-width: 640px) {
+    .two-col, .three-col { grid-template-columns: 1fr; }
+    .header, .project-bar, .footer { padding-left: 20px; padding-right: 20px; }
+    .content, .intro { padding-left: 20px; padding-right: 20px; }
+  }
+
+  @media print {
+    .header-right, .signin-overlay, .toast, .btn, .status-pill { display: none !important; }
+    textarea { border: none !important; background: transparent !important; resize: none !important; }
+    body { background: white !important; }
+    .red-bar { display: none; }
+    .project-field input { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="signin-overlay" id="signinOverlay">
+  <div class="signin-box">
+    <img class="signin-logo" src="https://greggjaffe.com/btp-brand/BTP_Box_Red_Horizontal_Small.png" onerror="this.style.display='none'" alt="Big Teeth Productions">
+    <div class="signin-title">Documentary Development</div>
+    <div class="signin-sub">Sign in with Google to load and save your workspace to Google Drive.</div>
+    <div id="g_id_signin"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<header class="header">
+  <div class="header-left">
+    <img class="logo" src="https://greggjaffe.com/btp-brand/BTP_Box_Red_Horizontal_Small.png" onerror="this.style.display='none'" alt="Big Teeth Productions">
+    <div class="header-titles">
+      <div class="header-byline">Gregg Jaffe — Director</div>
+      <div class="header-title">Documentary Development</div>
+      <div class="header-sub">Project Workspace — Big Teeth Productions</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="status-pill" id="statusPill">Not saved</div>
+    <button class="btn" id="saveBtn" onclick="saveToGDrive()" disabled>Save to Drive</button>
+    <button class="btn red" onclick="exportPDF()">Export PDF</button>
+  </div>
+</header>
+<div class="red-bar"></div>
+
+<div class="project-bar">
+  <div class="project-field">
+    <label>Project Title</label>
+    <input type="text" id="project-title" placeholder="Working title" autocomplete="off">
+  </div>
+  <div class="project-field">
+    <label>Director</label>
+    <input type="text" id="director" class="small" placeholder="Gregg Jaffe" autocomplete="off">
+  </div>
+  <div class="project-field">
+    <label>Date</label>
+    <input type="text" id="date" class="small" placeholder="—" autocomplete="off">
+  </div>
+  <div class="project-field">
+    <label>Version</label>
+    <input type="text" id="version" class="small" placeholder="Draft 1" autocomplete="off">
+  </div>
+</div>
+
+<div class="intro">
+  This is a living document. Use it to develop your thinking before writing a formal treatment. There are no wrong answers — just get it out of your head and onto the page. Your work saves automatically to Google Drive.
+</div>
+
+<div class="content">
+
+  <div class="section">
+    <div class="section-eyebrow">01 — The Idea</div>
+    <div class="section-title">The Story</div>
+    <div class="field">
+      <div class="field-label">What is this film about?</div>
+      <div class="field-prompt">In plain language — who does it follow, what happens, what's at stake? Write it like you'd explain it to a friend.</div>
+      <textarea id="story" placeholder="Write it out..." rows="5"></textarea>
+    </div>
+    <div class="field">
+      <div class="field-label">Logline</div>
+      <div class="field-prompt">One or two sentences. Who + what they want + what's in the way.</div>
+      <textarea id="logline" placeholder="Aim for one sentence. You can refine it later." rows="2"></textarea>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-eyebrow">02 — Why This / Why Now</div>
+    <div class="section-title">The Case for This Film</div>
+    <div class="field">
+      <div class="field-label">Why this story matters</div>
+      <div class="field-prompt">What larger truth, issue, or human experience does this film speak to beyond the subject itself?</div>
+      <textarea id="why-matters" placeholder="Think beyond the surface subject..." rows="4"></textarea>
+    </div>
+    <div class="field">
+      <div class="field-label">Why now</div>
+      <div class="field-prompt">What makes this the right moment? Is there a cultural moment, personal urgency, or window of access?</div>
+      <textarea id="why-now" placeholder="Is there a window closing, or one just opening?" rows="3"></textarea>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-eyebrow">03 — Why Me</div>
+    <div class="section-title">My Connection to This</div>
+    <div class="field">
+      <div class="field-label">My personal stake</div>
+      <div class="field-prompt">What draws me to this story? What do I bring to it that nobody else does?</div>
+      <textarea id="why-me" placeholder="Be honest. The personal stuff is usually the most important..." rows="4"></textarea>
+    </div>
+    <div class="field">
+      <div class="field-label">My access</div>
+      <div class="field-prompt">What doors can I open that others can't? What relationships, trust, or proximity do I already have?</div>
+      <textarea id="access" placeholder="Relationships, trust, proximity, prior knowledge..." rows="3"></textarea>
+    </div>
+    <div class="field">
+      <div class="field-label">The Big Teeth angle</div>
+      <div class="field-prompt">How does this fit under the Big Teeth umbrella? What does the company bring in terms of credibility, production capacity, or relationships?</div>
+      <textarea id="bigteeth" placeholder="Production muscle, relationships, credibility, track record..." rows="3"></textarea>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-eyebrow">04 — The People at the Center</div>
+    <div class="section-title">Characters & Subjects</div>
+    <div class="field">
+      <div class="field-label">Primary subject(s)</div>
+      <div class="field-prompt">Who am I following? What makes them compelling, relatable, and right for this film?</div>
+      <textarea id="subjects" placeholder="Name, background, why them, what their arc might be..." rows="5"></textarea>
+    </div>
+    <div class="field">
+      <div class="field-label">Supporting voices</div>
+      <div class="field-prompt">Who else needs to be in this film? Experts, community members, counterpoints, witnesses?</div>
+      <textarea id="supporting" placeholder="Think about who adds dimension, context, or contrast..." rows="4"></textarea>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-eyebrow">05 — Story Structure</div>
+    <div class="section-title">The Arc</div>
+    <div class="three-col">
+      <div class="field">
+        <div class="field-label">Act I — Setup</div>
+        <div class="field-prompt">Where are we? Who do we meet? What's the central question?</div>
+        <textarea id="act1" placeholder="Introduce the world, the characters, the stakes..." rows="7"></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">Act II — Confrontation</div>
+        <div class="field-prompt">What deepens? What obstacles emerge? Where's the tension?</div>
+        <textarea id="act2" placeholder="The story gets complicated here..." rows="7"></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">Act III — Resolution</div>
+        <div class="field-prompt">What happens? What's learned? Where do we leave the characters?</div>
+        <textarea id="act3" placeholder="The climax and what comes after..." rows="7"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-eyebrow">06 — What We'll Actually See</div>
+    <div class="section-title">On Screen</div>
+    <div class="field">
+      <div class="field-label">Visual moments</div>
+      <div class="field-prompt">What are the specific scenes, images, and textures of this film? What will the camera actually capture?</div>
+      <textarea id="visuals" placeholder="Specific moments, locations, situations you can picture on screen..." rows="5"></textarea>
+    </div>
+    <div class="field">
+      <div class="field-label">Tone and feel</div>
+      <div class="field-prompt">How does it feel to watch this? What's the emotional register? Reference films, moods, aesthetics.</div>
+      <textarea id="tone" placeholder="Reference films, moods, pacing, aesthetics..." rows="3"></textarea>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-eyebrow">07 — Audience & Where It Lives</div>
+    <div class="section-title">Who This Is For</div>
+    <div class="two-col">
+      <div class="field">
+        <div class="field-label">Who is this for</div>
+        <div class="field-prompt">Be specific. Not "everyone." Who exactly, and why will they care?</div>
+        <textarea id="audience" placeholder="Demographics, communities, shared experiences..." rows="5"></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">Where does it belong</div>
+        <div class="field-prompt">Festivals, streaming, broadcast, theatrical, community screenings?</div>
+        <textarea id="distribution" placeholder="Dream big but be realistic about the path..." rows="5"></textarea>
+      </div>
+    </div>
+    <div class="field">
+      <div class="field-label">What I want them to walk away with</div>
+      <div class="field-prompt">What should the audience think, feel, or do differently after watching?</div>
+      <textarea id="impact" placeholder="The emotional or behavioral change you're after..." rows="3"></textarea>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-eyebrow">08 — Taking Stock</div>
+    <div class="section-title">What I Know vs. What I Need</div>
+    <div class="two-col">
+      <div class="field">
+        <div class="field-label">What I know</div>
+        <div class="field-prompt">Confirmed access, locked subjects, clear story beats, existing material.</div>
+        <textarea id="know" placeholder="List what's solid..." rows="6"></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">What I still need to figure out</div>
+        <div class="field-prompt">Gaps in access, unanswered story questions, things that need more research.</div>
+        <textarea id="need" placeholder="Be honest about the gaps..." rows="6"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-eyebrow">09 — Open Questions</div>
+    <div class="section-title">Before I Can Write a Treatment</div>
+    <div class="field">
+      <div class="field-label">What am I still trying to answer?</div>
+      <div class="field-prompt">The big unresolved questions — about the story, the access, the approach, the people. Don't filter yourself here.</div>
+      <textarea id="questions" placeholder="Get the doubts and questions out of your head and onto the page..." rows="8"></textarea>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-left">Big Teeth Productions &nbsp;•&nbsp; gregg@bigteeth.tv &nbsp;•&nbsp; 312.307.7155</div>
+  <div class="footer-right">brains. heart. humility.</div>
+</footer>
+
+<script>
+const CLIENT_ID = '1044725962855-nchjnq92fs1pvunbdrabb8ojc9c2s28c.apps.googleusercontent.com';
+const SCOPES = 'https://www.googleapis.com/auth/drive.file';
+const FILE_NAME = 'BTP_DocDevelopment.json';
+
+const FIELD_IDS = [
+  'project-title','director','date','version',
+  'story','logline','why-matters','why-now','why-me','access','bigteeth',
+  'subjects','supporting','act1','act2','act3','visuals','tone',
+  'audience','distribution','impact','know','need','questions'
+];
+
+let accessToken = null;
+let driveFileId = null;
+let saveTimeout = null;
+let isDirty = false;
+
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError ? ' error' : '');
+  setTimeout(() => t.className = 'toast', 2500);
+}
+
+function setStatus(state) {
+  const pill = document.getElementById('statusPill');
+  const btn = document.getElementById('saveBtn');
+  if (state === 'saved') {
+    pill.textContent = 'Saved to Drive';
+    pill.className = 'status-pill saved';
+    btn.disabled = false;
+    isDirty = false;
+  } else if (state === 'unsaved') {
+    pill.textContent = 'Unsaved changes';
+    pill.className = 'status-pill unsaved';
+    btn.disabled = false;
+    isDirty = true;
+  } else if (state === 'saving') {
+    pill.textContent = 'Saving...';
+    pill.className = 'status-pill';
+    btn.disabled = true;
+  }
+}
+
+function getData() {
+  const data = {};
+  FIELD_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    data[id] = el.tagName === 'INPUT' ? el.value : el.value;
+  });
+  return data;
+}
+
+function loadData(data) {
+  FIELD_IDS.forEach(id => {
+    if (data[id] !== undefined) {
+      const el = document.getElementById(id);
+      el.value = data[id];
+      if (el.tagName === 'TEXTAREA') autoResize(el);
+    }
+  });
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 'px';
+}
+
+FIELD_IDS.forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', () => {
+    if (el.tagName === 'TEXTAREA') autoResize(el);
+    setStatus('unsaved');
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(() => {
+      if (accessToken) saveToGDrive();
+    }, 3000);
+  });
+});
+
+function onSignIn(response) {
+  google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID,
+    scope: SCOPES,
+    callback: (tokenResponse) => {
+      accessToken = tokenResponse.access_token;
+      document.getElementById('signinOverlay').style.display = 'none';
+      document.getElementById('saveBtn').disabled = false;
+      loadFromGDrive();
+    },
+  }).requestAccessToken();
+}
+
+async function findFile() {
+  const res = await fetch(
+    `https://www.googleapis.com/drive/v3/files?q=name='${FILE_NAME}' and trashed=false&fields=files(id,name)`,
+    { headers: { Authorization: 'Bearer ' + accessToken } }
+  );
+  const data = await res.json();
+  return data.files && data.files.length > 0 ? data.files[0].id : null;
+}
+
+async function loadFromGDrive() {
+  try {
+    const fileId = await findFile();
+    if (!fileId) {
+      showToast('No saved workspace found — starting fresh.');
+      setStatus('saved');
+      return;
+    }
+    driveFileId = fileId;
+    const res = await fetch(
+      `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,
+      { headers: { Authorization: 'Bearer ' + accessToken } }
+    );
+    const data = await res.json();
+    loadData(data);
+    setStatus('saved');
+    showToast('Workspace loaded.');
+  } catch(e) {
+    showToast('Could not load from Drive.', true);
+    setStatus('unsaved');
+  }
+}
+
+async function saveToGDrive() {
+  if (!accessToken) return;
+  setStatus('saving');
+  const body = JSON.stringify(getData());
+  try {
+    if (driveFileId) {
+      await fetch(
+        `https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=media`,
+        {
+          method: 'PATCH',
+          headers: {
+            Authorization: 'Bearer ' + accessToken,
+            'Content-Type': 'application/json',
+          },
+          body,
+        }
+      );
+    } else {
+      const meta = await fetch(
+        'https://www.googleapis.com/drive/v3/files',
+        {
+          method: 'POST',
+          headers: {
+            Authorization: 'Bearer ' + accessToken,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ name: FILE_NAME, mimeType: 'application/json' }),
+        }
+      );
+      const metaData = await meta.json();
+      driveFileId = metaData.id;
+      await fetch(
+        `https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=media`,
+        {
+          method: 'PATCH',
+          headers: {
+            Authorization: 'Bearer ' + accessToken,
+            'Content-Type': 'application/json',
+          },
+          body,
+        }
+      );
+    }
+    setStatus('saved');
+    showToast('Saved to Drive.');
+  } catch(e) {
+    showToast('Save failed. Check your connection.', true);
+    setStatus('unsaved');
+  }
+}
+
+function exportPDF() { window.print(); }
+
+window.addEventListener('beforeunload', (e) => {
+  if (isDirty) { e.preventDefault(); e.returnValue = ''; }
+});
+
+window.onload = () => {
+  google.accounts.id.initialize({
+    client_id: CLIENT_ID,
+    callback: onSignIn,
+  });
+  google.accounts.id.renderButton(
+    document.getElementById('g_id_signin'),
+    { theme: 'outline', size: 'large', text: 'signin_with', shape: 'rectangular' }
+  );
+};
+</script>
+</body>
+</html>
